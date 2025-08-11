@@ -1,0 +1,49 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AppModule = void 0;
+const common_1 = require("@nestjs/common");
+const typeorm_1 = require("@nestjs/typeorm");
+const app_controller_1 = require("./app.controller");
+const app_service_1 = require("./app.service");
+const auth_module_1 = require("./auth/auth.module");
+const user_module_1 = require("./user/user.module");
+const mailer_module_1 = require("./mailer/mailer.module");
+const recipe_module_1 = require("./recipe/recipe.module");
+const ingredients_module_1 = require("./ingredients/ingredients.module");
+const recipe_ingredients_module_1 = require("./recipe-ingredients/recipe-ingredients.module");
+const nutrition_module_1 = require("./nutrition/nutrition.module");
+let AppModule = class AppModule {
+};
+exports.AppModule = AppModule;
+exports.AppModule = AppModule = __decorate([
+    (0, common_1.Module)({
+        imports: [
+            typeorm_1.TypeOrmModule.forRoot({
+                type: 'postgres',
+                host: 'localhost',
+                port: 5432,
+                username: 'postgres',
+                password: 'a2468m8642t',
+                database: 'recipe_database_final',
+                autoLoadEntities: true,
+                synchronize: true,
+            }),
+            auth_module_1.AuthModule,
+            user_module_1.UserModule,
+            mailer_module_1.MailerModule,
+            recipe_module_1.RecipeModule,
+            ingredients_module_1.IngredientsModule,
+            recipe_ingredients_module_1.RecipeIngredientsModule,
+            nutrition_module_1.NutritionModule,
+        ],
+        controllers: [app_controller_1.AppController],
+        providers: [app_service_1.AppService],
+    })
+], AppModule);
+//# sourceMappingURL=app.module.js.map
